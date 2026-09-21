@@ -1,3 +1,6 @@
+# 0.1.5 (Sep 21, 2026)
+* Enabled `copy_tags_to_snapshot` on the cluster so automated and final cluster snapshots carry the workspace tags.
+
 # 0.1.4 (Aug 19, 2025)
 * Updated lockfile with missing checksums.
 

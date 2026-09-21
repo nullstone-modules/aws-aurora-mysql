@@ -61,6 +61,7 @@ resource "aws_rds_cluster" "this" {
 
   backup_retention_period = var.backup_retention_period
   preferred_backup_window = "02:00-03:00"
+  copy_tags_to_snapshot   = true
 
   enabled_cloudwatch_logs_exports = ["slowquery", "error"]
 
