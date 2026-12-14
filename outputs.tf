@@ -1,3 +1,8 @@
+output "region" {
+  value       = data.aws_region.this.name
+  description = "string ||| The AWS Region that this cluster is deployed"
+}
+
 output "db_instance_arn" {
   value       = aws_rds_cluster.this.arn
   description = "string ||| ARN of the MySQL instance"
@@ -38,12 +43,24 @@ output "db_admin_function_name" {
   description = "string ||| AWS Lambda Function name for database admin utility"
 }
 
-output "db_log_group" {
-  value       = aws_cloudwatch_log_group.this.name
-  description = "string ||| The name of the Cloudwatch Log Group where mysql logs are emitted for the DB Instance"
+output "db_log_groups" {
+  value       = { for log_type, group in aws_cloudwatch_log_group.this : log_type => group.name }
+  description = "map(string) ||| The names of the CloudWatch Log Groups (keyed by log type) where mysql logs are emitted for the cluster."
 }
 
-output "db_upgrade_log_group" {
-  value       = aws_cloudwatch_log_group.upgrade.name
-  description = "string ||| The name of the Cloudwatch Log Group where upgrade logs are emitted for the DB Instance"
+output "metrics_provider" {
+  value       = "cloudwatch"
+  description = "string ||| "
+}
+
+output "metrics_reader" {
+  value = {
+    role_arn         = aws_iam_role.log_reader.arn
+    session_duration = 3600
+  }
+  description = "object({ role_arn: string, session_duration: number }) ||| An IAM role with explicit privilege to read logs and metrics from Cloudwatch. Assumable by the Nullstone agent."
+}
+
+output "metrics_mappings" {
+  value = local.metrics_mappings
 }

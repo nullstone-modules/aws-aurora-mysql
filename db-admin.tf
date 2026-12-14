@@ -1,5 +1,6 @@
 module "db_admin" {
-  source = "api.nullstone.io/nullstone/aws-mysql-db-admin/aws"
+  source  = "api.nullstone.io/nullstone/aws-mysql-db-admin/aws"
+  version = "~> 0.3.6"
 
   name        = local.resource_name
   tags        = local.tags
