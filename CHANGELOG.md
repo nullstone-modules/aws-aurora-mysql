@@ -6,6 +6,7 @@
 * Pinned `aws-mysql-db-admin` to `~> 0.3.6`.
 * Upgrading destroys the unused `/aws/rds/instance/<cluster>/mysql` and `/upgrade` log groups.
 * Upgrading fails with `ResourceAlreadyExistsException` if RDS already created the cluster log groups. Import them into `aws_cloudwatch_log_group.this["error"]` and `["slowquery"]` first; the apply then sets retention and encryption.
+* Switched to OpenTofu.
 
 # 0.1.5 (Sep 21, 2026)
 * Enabled `copy_tags_to_snapshot` on the cluster so automated and final cluster snapshots carry the workspace tags.
