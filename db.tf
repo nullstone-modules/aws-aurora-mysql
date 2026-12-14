@@ -63,13 +63,13 @@ resource "aws_rds_cluster" "this" {
   preferred_backup_window = "02:00-03:00"
   copy_tags_to_snapshot   = true
 
-  enabled_cloudwatch_logs_exports = ["slowquery", "error"]
+  enabled_cloudwatch_logs_exports = local.log_exports
 
   lifecycle {
     ignore_changes = [master_username, final_snapshot_identifier]
   }
 
-  depends_on = [aws_cloudwatch_log_group.this, aws_cloudwatch_log_group.upgrade]
+  depends_on = [aws_cloudwatch_log_group.this]
 }
 
 resource "aws_db_subnet_group" "this" {

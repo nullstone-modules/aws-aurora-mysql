@@ -11,6 +11,8 @@ terraform {
 
 data "ns_workspace" "this" {}
 
+data "ns_agent" "this" {}
+
 data "ns_env" "this" {
   stack_id = data.ns_workspace.this.stack_id
   env_id   = data.ns_workspace.this.env_id
@@ -26,6 +28,8 @@ resource "random_string" "resource_suffix" {
 }
 
 locals {
+  ns_agent_user_arn = data.ns_agent.this.aws_user_arn
+
   tags          = data.ns_workspace.this.tags
   block_name    = data.ns_workspace.this.block_name
   resource_name = "${data.ns_workspace.this.block_ref}-${random_string.resource_suffix.result}"
